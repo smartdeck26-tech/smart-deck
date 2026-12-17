@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { waLink } from "../config";
 import { trackClick } from "../lib/track";
 
@@ -246,101 +246,64 @@ const Kartu = ({ item }) => {
 
 
 export default function Portofolio() {
-  const [lihatSemua, setLihatSemua] = useState(false);
+    const [lihatSemua, setLihatSemua] = useState(false);
+    const [jumlahAwal, setJumlahAwal] = useState(3);
 
-  const karyaTampil = lihatSemua
-    ? karya
-    : karya.slice(0, 3);
+    useEffect(() => {
+        const cekUkuranLayar = () => {
+            setJumlahAwal(window.innerWidth < 1024 ? 4 : 3);
+        };
 
-  return (
-    <section
-      id="portofolio"
-      className="bg-[#F7FBFF] px-5 py-20 sm:px-8 md:py-24"
-    >
-      <div className="mx-auto max-w-7xl">
+        cekUkuranLayar();
 
-        {/* HEADER */}
-        <div className="mx-auto mb-12 max-w-3xl text-center">
-          <p className="mb-3 text-sm font-extrabold uppercase tracking-widest text-[#F7963A]">
-            Portofolio
-          </p>
+        window.addEventListener("resize", cekUkuranLayar);
 
-          <h2 className="text-3xl font-black leading-tight text-[#024C99] sm:text-4xl">
-            Contoh Hasil Media Pembelajaran
-          </h2>
+        return () => {
+            window.removeEventListener("resize", cekUkuranLayar);
+        };
+    }, []);
 
-          <p className="mt-4 leading-7 text-slate-600">
-            Lihat tampilan media Canva dan evaluasi Wordwall yang kami buat.
-          </p>
-        </div>
+    const karyaTampil = lihatSemua
+        ? karya
+        : karya.slice(0, jumlahAwal);
 
-        {karya.length > 0 ? (
-          <>
+    return (
+        <section className="py-16">
+            <div className="mx-auto max-w-7xl px-4">
 
-            {/* TOMBOL LIHAT SEMUA */}
-            {karya.length > 3 && (
-              <div className="mb-6 flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setLihatSemua(!lihatSemua)}
-                  aria-expanded={lihatSemua}
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#024C99] px-5 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-blue-200 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#009DFC]"
-                >
-                  {lihatSemua
-                    ? "Tampilkan Lebih Sedikit"
-                    : "Lihat Semua"
-                  }
+                {/* Header */}
+                <div className="mb-8 flex items-center justify-between gap-3">
+                    <div>
+                        <h2 className="text-2xl font-bold">
+                            Portofolio
+                        </h2>
+                        <p className="text-sm text-gray-500">
+                            Contoh Hasil Media Pembelajaran
+                        </p>
+                    </div>
 
-                  <span className="transition-transform duration-300 group-hover:translate-x-1">
-                    {lihatSemua ? "↑" : "↗"}
-                  </span>
-                </button>
-              </div>
-            )}
+                    {karya.length > jumlahAwal && (
+                        <button
+                            type="button"
+                            onClick={() => setLihatSemua(!lihatSemua)}
+                            className="shrink-0 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+                        >
+                            {lihatSemua
+                                ? "Tampilkan Lebih Sedikit"
+                                : "Lihat Semua"}
+                        </button>
+                    )}
+                </div>
 
-            {/* GRID PORTOFOLIO */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {karyaTampil.map((item) => (
-                <Kartu
-                  key={item.id}
-                  item={item}
-                />
-              ))}
+                {/* Grid Portofolio */}
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {karyaTampil.map((item) => (
+                        <Kartu key={item.id} item={item} />
+                    ))}
+                </div>
+
             </div>
-
-          </>
-        ) : (
-          <div className="mx-auto max-w-2xl rounded-3xl border-2 border-dashed border-blue-200 bg-white p-8 text-center sm:p-12">
-
-            <span className="text-5xl" aria-hidden="true">
-              🖼️
-            </span>
-
-            <h3 className="mt-4 text-xl font-black text-[#024C99]">
-              Portofolio segera hadir
-            </h3>
-
-            <p className="mt-3 leading-7 text-slate-600">
-              Contoh hasil nyata sedang disiapkan. Ingin melihat contoh yang
-              sesuai kebutuhan Anda? Tanyakan langsung lewat WhatsApp.
-            </p>
-
-            <a
-              href={waLink("Halo SmartDeck, saya ingin melihat contoh hasil media pembelajaran.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackClick("portofolio")}
-              className="mt-6 inline-flex rounded-full bg-gradient-to-r from-[#024C99] to-[#009DFC] px-6 py-3 font-extrabold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-1"
-            >
-              Minta contoh hasil ↗
-            </a>
-
-          </div>
-        )}
-
-      </div>
-    </section>
-  );
+        </section>
+    );
 }
-
 
