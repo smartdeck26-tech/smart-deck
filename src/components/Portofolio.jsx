@@ -81,15 +81,7 @@ const karya = [
     sesudah: "/portofolio/sbksesudah.png",
     link: "https://canva.link/v8v4db0fq1rf3gg" 
   },
-  {
-     id: "unsur-unsur_seni_rupa",
-    judul: "Unsur - Unsur Seni Rupa",
-    jenis: "Seni Budaya",
-    jenjang: "SD",
-    sebelum: "/portofolio/sbksebelum.png",
-    sesudah: "/portofolio/sbksesudah.png",
-    link: "https://canva.link/v8v4db0fq1rf3gg" 
-  }
+
 
 
 ];
