@@ -71,7 +71,13 @@ const karya = [
     sebelum: "/portofolio/ipasebelum.png",
     sesudah: "/portofolio/ipasesudah.png",
     link: "https://canva.link/5w8giv2tnb6ize7"  ,
-    logo: "/layanan/logo-canva.webp"
+    logo: "/layanan/logo-canva.webp",
+    logoBg: {
+        color: "#ffffff",
+        width: "70px",
+        height: "35px",
+        radius: "12px",
+    },
   },
   {
      id: "unsur-unsur_seni_rupa",
@@ -81,14 +87,20 @@ const karya = [
     sebelum: "/portofolio/sbksebelum.png",
     sesudah: "/portofolio/sbksesudah.png",
     link: "https://canva.link/v8v4db0fq1rf3gg",
-    logo: "/layanan/logo-canva.webp" 
+    logo: "/layanan/logo-canva.webp" ,
+    logoBg: {
+        color: "#ffffff",
+        width: "70px",
+        height: "35px",
+        radius: "12px",
+    },
   },
    {
      id: "bahasa-indonesia-sd",
     judul: "Bahasa Indonesia SD",
     jenis: "Bahasa Indonesia",
     jenjang: "SD",
-    sesudah: "/portofolio/bahindowordwall.png",
+    sesudah: "/portofolio/BahasaIndonesiaSD+Tulisan.jpeg",
     link: "https://wordwall.net/id/resource/126067739?wwmethod=link&wwref=e3zoaxuugjlmwuhqibpa"  ,
     logo: "/layanan/logo-wordwall.webp"
   },
@@ -97,7 +109,7 @@ const karya = [
     judul: "Pendidikan Agama Islam SD",
     jenis: "Pendidikan Agama Islam",
     jenjang: "SD",
-    sesudah: "/portofolio/paiwordwall.png",
+    sesudah: "/portofolio/PAISD+Tulisan.jpeg",
     link: "https://wordwall.net/id/resource/126216834?wwmethod=link&wwref=eeczu7rkx85xjt6k0471" ,
     logo: "/layanan/logo-wordwall.webp"
   },
@@ -106,7 +118,7 @@ const karya = [
     judul: "Bahasa Inggris SD",
     jenis: "Bahasa Inggris",
     jenjang: "SD",
-    sesudah: "/portofolio/bingwordwall.png",
+    sesudah: "/portofolio/BahasaInggrisSD+Tulisan.jpeg",
     link: "https://wordwall.net/id/resource/126217031?wwmethod=link&wwref=ko7v5y4zvw88l77j7kbz" ,
     logo: "/layanan/logo-wordwall.webp"
   },
@@ -115,8 +127,8 @@ const karya = [
     judul: "IPA SD",
     jenis: "IPA",
     jenjang: "SD",
-    sesudah: "/portofolio/ipawordwall.png",
-    link: "https://wordwall.net/id/resource/126073935?wwmethod=link&wwref=yxnn4jn3myqvmkl443s9" ,
+    sesudah: "/portofolio/IPASD+Tulisan.jpeg",
+    link: "https://wordwall.net/id/resource/126073935?wwmethod=link&wwref=yxnn4jn3myqvmkl443s9" , 
     logo: "/layanan/logo-wordwall.webp"
   },
 
@@ -175,16 +187,27 @@ const Kartu = ({ item }) => {
         )}
 
         {/* LOGO WEBP OPSIONAL */}
-        {item.logo && (
-          <div className="absolute left-3 top-3 z-20 flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-white/95 p-1.5 shadow-md">
-            <img
-              src={item.logo}
-              alt={`Logo ${item.jenis}`}
-              loading="lazy"
-              className="h-full w-full object-contain"
-            />
-          </div>
-        )}
+       {item.logo && (
+    <div className="absolute left-3 top-3 z-20 flex h-10 w-20  items-center rounded-xl" 
+     style={
+             item.logoBg
+                ? {
+                    backgroundColor: item.logoBg.color,
+                    width: item.logoBg.width,
+                    height: item.logoBg.height,
+                    borderRadius: item.logoBg.radius,
+                    padding: "8px",
+                }
+                : {}
+        }
+        >
+        <img
+            src={item.logo}
+            alt={`Logo ${item.judul}`}
+            className="h-full w-full object-contain object-left"
+        />
+    </div>
+)}
 
         {/* BEFORE AFTER OPSIONAL */}
         {adaPerbandingan && (
