@@ -70,7 +70,8 @@ const karya = [
     jenjang: "SMP",
     sebelum: "/portofolio/ipasebelum.png",
     sesudah: "/portofolio/ipasesudah.png",
-    link: "https://canva.link/5w8giv2tnb6ize7" 
+    link: "https://canva.link/5w8giv2tnb6ize7"  ,
+    logo: "/layanan/logo-canva.webp"
   },
   {
      id: "unsur-unsur_seni_rupa",
@@ -79,55 +80,125 @@ const karya = [
     jenjang: "SD",
     sebelum: "/portofolio/sbksebelum.png",
     sesudah: "/portofolio/sbksesudah.png",
-    link: "https://canva.link/v8v4db0fq1rf3gg" 
+    link: "https://canva.link/v8v4db0fq1rf3gg",
+    logo: "/layanan/logo-canva.webp" 
+  },
+   {
+     id: "bahasa-indonesia-sd",
+    judul: "Bahasa Indonesia SD",
+    jenis: "Bahasa Indonesia",
+    jenjang: "SD",
+    sesudah: "/portofolio/bahindowordwall.png",
+    link: "https://wordwall.net/id/resource/126067739?wwmethod=link&wwref=e3zoaxuugjlmwuhqibpa"  ,
+    logo: "/layanan/logo-wordwall.webp"
+  },
+  {
+     id: "pai-sd",
+    judul: "Pendidikan Agama Islam SD",
+    jenis: "Pendidikan Agama Islam",
+    jenjang: "SD",
+    sesudah: "/portofolio/paiwordwall.png",
+    link: "https://wordwall.net/id/resource/126216834?wwmethod=link&wwref=eeczu7rkx85xjt6k0471" ,
+    logo: "/layanan/logo-wordwall.webp"
+  },
+  {
+     id: "bahasa-inggris-sd",
+    judul: "Bahasa Inggris SD",
+    jenis: "Bahasa Inggris",
+    jenjang: "SD",
+    sesudah: "/portofolio/bingwordwall.png",
+    link: "https://wordwall.net/id/resource/126217031?wwmethod=link&wwref=ko7v5y4zvw88l77j7kbz" ,
+    logo: "/layanan/logo-wordwall.webp"
+  },
+    {
+     id: "ipa",
+    judul: "IPA SD",
+    jenis: "IPA",
+    jenjang: "SD",
+    sesudah: "/portofolio/ipawordwall.png",
+    link: "https://wordwall.net/id/resource/126073935?wwmethod=link&wwref=yxnn4jn3myqvmkl443s9" ,
+    logo: "/layanan/logo-wordwall.webp"
   },
 
 
 
 ];
 
+
 const Kartu = ({ item }) => {
   const [lihat, setLihat] = useState("sesudah");
-  const adaSebelum = Boolean(item.sebelum);
-  const tampil = lihat === "sebelum" && adaSebelum ? "sebelum" : "sesudah";
 
-  // Dua gambar ditumpuk. Yang aktif opacity 100, yang lain 0, lalu cross-fade.
-  const lapisan = [
-    { k: "sesudah", src: item.sesudah },
-    ...(adaSebelum ? [{ k: "sebelum", src: item.sebelum }] : []),
-  ];
+  // Before-after aktif hanya jika kedua gambar tersedia
+  const adaPerbandingan = Boolean(item.sebelum && item.sesudah);
+
+  const gambarUtama = item.sesudah || item.sebelum;
+
+  const lapisan = adaPerbandingan
+    ? [
+        { k: "sesudah", src: item.sesudah },
+        { k: "sebelum", src: item.sebelum },
+      ]
+    : gambarUtama
+      ? [{ k: "sesudah", src: gambarUtama }]
+      : [];
 
   return (
     <article className="overflow-hidden rounded-3xl border border-blue-100 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-100/60">
+
       <div className="relative aspect-video overflow-hidden bg-blue-50">
-        {lapisan.map(({ k, src }) => {
-          const aktif = tampil === k;
-          return (
+
+        {/* GAMBAR */}
+        {lapisan.length > 0 ? (
+          lapisan.map(({ k, src }) => {
+            const aktif = !adaPerbandingan || lihat === k;
+
+            return (
+              <img
+                key={k}
+                src={src}
+                alt={`${item.judul} (${k})`}
+                aria-hidden={!aktif}
+                loading="lazy"
+                decoding="async"
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-in-out motion-reduce:transition-none ${
+                  aktif
+                    ? "scale-100 opacity-100"
+                    : "pointer-events-none scale-105 opacity-0"
+                }`}
+              />
+            );
+          })
+        ) : (
+          <div className="flex h-full items-center justify-center text-sm font-semibold text-slate-400">
+            Gambar belum tersedia
+          </div>
+        )}
+
+        {/* LOGO WEBP OPSIONAL */}
+        {item.logo && (
+          <div className="absolute left-3 top-3 z-20 flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-white/70 bg-white/95 p-1.5 shadow-md">
             <img
-              key={k}
-              src={src}
-              alt={`${item.judul} (${k})`}
-              aria-hidden={!aktif}
+              src={item.logo}
+              alt={`Logo ${item.jenis}`}
               loading="lazy"
-              decoding="async"
-              className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-in-out motion-reduce:transition-none ${
-                aktif
-                  ? "scale-100 opacity-100"
-                  : "pointer-events-none scale-105 opacity-0"
-              }`}
+              className="h-full w-full object-contain"
             />
-          );
-        })}
-        {adaSebelum && (
-          <div className="absolute bottom-3 left-3 z-10 flex rounded-full bg-white/90 p-1 text-xs font-extrabold shadow">
+          </div>
+        )}
+
+        {/* BEFORE AFTER OPSIONAL */}
+        {adaPerbandingan && (
+          <div className="absolute bottom-3 left-3 z-20 flex rounded-full bg-white/90 p-1 text-xs font-extrabold shadow-lg backdrop-blur-sm">
             {["sebelum", "sesudah"].map((k) => (
               <button
                 key={k}
                 type="button"
                 onClick={() => setLihat(k)}
                 aria-pressed={lihat === k}
-                className={`rounded-full px-3 py-1 capitalize transition-colors duration-300 motion-reduce:transition-none ${
-                  lihat === k ? "bg-[#024C99] text-white" : "text-slate-600"
+                className={`rounded-full px-3 py-1.5 capitalize transition-colors duration-300 ${
+                  lihat === k
+                    ? "bg-[#024C99] text-white"
+                    : "text-slate-600 hover:bg-blue-50"
                 }`}
               >
                 {k}
@@ -135,53 +206,51 @@ const Kartu = ({ item }) => {
             ))}
           </div>
         )}
+
       </div>
 
+      {/* INFORMASI KARTU */}
       <div className="p-5">
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
           <span className="rounded-full bg-blue-50 px-3 py-1 text-[#024C99]">
             {item.jenis}
           </span>
+
           {item.jenjang && (
             <span className="rounded-full bg-orange-50 px-3 py-1 text-[#D97720]">
               {item.jenjang}
             </span>
           )}
         </div>
-        <h3 className="mt-3 text-lg font-black text-slate-800">{item.judul}</h3>
+
+        <h3 className="mt-3 text-lg font-black text-slate-800">
+          {item.judul}
+        </h3>
+
         {item.link && (
           <a
             href={item.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex font-extrabold text-[#024C99]"
+            className="mt-3 inline-flex font-extrabold text-[#024C99] hover:text-[#009DFC]"
           >
             Lihat demo ↗
           </a>
         )}
       </div>
-      
-    </article>
 
-  
+    </article>
   );
-  
 };
 
 
+
 export default function Portofolio() {
-  const [posisi, setPosisi] = useState(0);
+  const [lihatSemua, setLihatSemua] = useState(false);
 
-  const jumlahTampil = 3;
-  const maksimalPosisi = Math.max(0, karya.length - jumlahTampil);
-
-  const geserKanan = () => {
-    setPosisi((prev) => Math.min(prev + 1, maksimalPosisi));
-  };
-
-  const geserKiri = () => {
-    setPosisi((prev) => Math.max(prev - 1, 0));
-  };
+  const karyaTampil = lihatSemua
+    ? karya
+    : karya.slice(0, 3);
 
   return (
     <section
@@ -207,67 +276,45 @@ export default function Portofolio() {
 
         {karya.length > 0 ? (
           <>
-            {/* NAVIGASI KANAN */}
-            <div className="mb-6 flex items-center justify-end gap-3">
 
-              <span className="mr-auto text-sm font-semibold text-slate-500">
-                {posisi + 1}–{Math.min(posisi + jumlahTampil, karya.length)} dari {karya.length} karya
-              </span>
+            {/* TOMBOL LIHAT SEMUA */}
+            {karya.length > 3 && (
+              <div className="mb-6 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setLihatSemua(!lihatSemua)}
+                  aria-expanded={lihatSemua}
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#024C99] px-5 py-2.5 text-sm font-extrabold text-white shadow-lg shadow-blue-200 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#009DFC]"
+                >
+                  {lihatSemua
+                    ? "Tampilkan Lebih Sedikit"
+                    : "Lihat Semua"
+                  }
 
-             
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">
+                    {lihatSemua ? "↑" : "↗"}
+                  </span>
+                </button>
+              </div>
+            )}
+
+            {/* GRID PORTOFOLIO */}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {karyaTampil.map((item) => (
+                <Kartu
+                  key={item.id}
+                  item={item}
+                />
+              ))}
             </div>
 
-         {/* SLIDER CARD */}
-<div className="overflow-hidden">
-  <div
-    className="flex transition-transform duration-500 ease-in-out motion-reduce:transition-none"
-    style={{
-      transform: `translateX(-${posisi * (100 / jumlahTampil)}%)`,
-    }}
-  >
-    {karya.map((item) => (
-      <div
-        key={item.id}
-        className="w-full shrink-0 px-2 sm:w-1/2 lg:w-1/3"
-      >
-        <Kartu item={item} />
-      </div>
-    ))}
-  </div>
-</div>
-
-{/* NAVIGASI TENGAH BAWAH */}
-<div className="mt-8 flex items-center justify-center gap-4">
-
-  <button
-    type="button"
-    onClick={geserKiri}
-    disabled={posisi === 0}
-    aria-label="Geser ke kiri"
-    className="flex h-11 w-11 items-center justify-center rounded-full border border-blue-100 bg-white text-xl font-bold text-[#024C99] shadow-sm transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-30"
-  >
-    ←
-  </button>
-
-  <span className="text-sm font-bold text-slate-500">
-    {posisi + 1} / {maksimalPosisi + 1}
-  </span>
-
-  <button
-    type="button"
-    onClick={geserKanan}
-    disabled={posisi >= maksimalPosisi}
-    aria-label="Geser ke kanan"
-    className="flex h-11 w-11 items-center justify-center rounded-full bg-[#024C99] text-xl font-bold text-white shadow-lg shadow-blue-200 transition hover:bg-[#009DFC] disabled:cursor-not-allowed disabled:opacity-30"
-  >
-    →
-  </button>
-
-</div>
           </>
         ) : (
           <div className="mx-auto max-w-2xl rounded-3xl border-2 border-dashed border-blue-200 bg-white p-8 text-center sm:p-12">
-            <span className="text-5xl" aria-hidden="true">🖼️</span>
+
+            <span className="text-5xl" aria-hidden="true">
+              🖼️
+            </span>
 
             <h3 className="mt-4 text-xl font-black text-[#024C99]">
               Portofolio segera hadir
@@ -287,6 +334,7 @@ export default function Portofolio() {
             >
               Minta contoh hasil ↗
             </a>
+
           </div>
         )}
 
@@ -294,4 +342,5 @@ export default function Portofolio() {
     </section>
   );
 }
+
 
