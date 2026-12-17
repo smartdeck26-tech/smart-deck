@@ -97,7 +97,7 @@ const karya = [
   },
    {
      id: "bahasa-indonesia-sd",
-    judul: "Bahasa Indonesia SD",
+    judul: "Kata dan Kalimat Bahasa Indonesia",
     jenis: "Bahasa Indonesia",
     jenjang: "SD",
     sesudah: "/portofolio/BahasaIndonesiaSD+Tulisan.jpeg",
@@ -106,7 +106,7 @@ const karya = [
   },
   {
      id: "pai-sd",
-    judul: "Pendidikan Agama Islam SD",
+    judul: "Mengenal Dasar-Dasar Agama Islam",
     jenis: "Pendidikan Agama Islam",
     jenjang: "SD",
     sesudah: "/portofolio/PAISD+Tulisan.jpeg",
@@ -115,7 +115,7 @@ const karya = [
   },
   {
      id: "bahasa-inggris-sd",
-    judul: "Bahasa Inggris SD",
+    judul: "My First English Words",
     jenis: "Bahasa Inggris",
     jenjang: "SD",
     sesudah: "/portofolio/BahasaInggrisSD+Tulisan.jpeg",
@@ -124,7 +124,7 @@ const karya = [
   },
     {
      id: "ipa",
-    judul: "IPA SD",
+    judul: "Mengenal Makhluk Hidup dan Alam Sekitar",
     jenis: "IPA",
     jenjang: "SD",
     sesudah: "/portofolio/IPASD+Tulisan.jpeg",
