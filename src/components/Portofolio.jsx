@@ -35,7 +35,63 @@ const karya = [
     sebelum: "/portofolio/inforsebelum.png",
     sesudah: "/portofolio/inforsesudah.png",
     link: "https://canva.link/i52lqryq0tcn6rx" 
+  },
+  {
+     id: "menemukan_solusi_pada_masalah_gerak",
+    judul: "Menemukan solusi pada masalah gerak",
+    jenis: "PJOK",
+    jenjang: "SMP",
+    sebelum: "/portofolio/pjoksebelum.png",
+    sesudah: "/portofolio/pjoksesudah.png",
+    link: "https://canva.link/b9lnxv9dq2fqh24" 
+  },
+  {
+     id: "mari_mengenal_kegiatan_ekonomi",
+    judul: "Mari Mengenal Kegiatan Ekonomi",
+    jenis: "IPS",
+    jenjang: "SMP",
+    sebelum: "/portofolio/ipssebelum.png",
+    sesudah: "/portofolio/ipssesudah.png",
+    link: "https://canva.link/8mf1lx4k7gpsacm" 
+  },
+  {
+     id: "mengenal_simbol_matematika",
+    judul: "Mengenal Simbol Matematika",
+    jenis: "Matematika",
+    jenjang: "SD",
+    sebelum: "/portofolio/mtksebelum.png",
+    sesudah: "/portofolio/mtksesudah.png",
+    link: "https://canva.link/hgs6zs2d0ioup00" 
+  },
+  {
+     id: "sistem_indra_manusia",
+    judul: "Sistem Indra Manusia",
+    jenis: "IPA",
+    jenjang: "SMP",
+    sebelum: "/portofolio/ipasebelum.png",
+    sesudah: "/portofolio/ipasesudah.png",
+    link: "https://canva.link/5w8giv2tnb6ize7" 
+  },
+  {
+     id: "unsur-unsur_seni_rupa",
+    judul: "Unsur - Unsur Seni Rupa",
+    jenis: "Seni Budaya",
+    jenjang: "SD",
+    sebelum: "/portofolio/sbksebelum.png",
+    sesudah: "/portofolio/sbksesudah.png",
+    link: "https://canva.link/v8v4db0fq1rf3gg" 
+  },
+  {
+     id: "unsur-unsur_seni_rupa",
+    judul: "Unsur - Unsur Seni Rupa",
+    jenis: "Seni Budaya",
+    jenjang: "SD",
+    sebelum: "/portofolio/sbksebelum.png",
+    sesudah: "/portofolio/sbksesudah.png",
+    link: "https://canva.link/v8v4db0fq1rf3gg" 
   }
+
+
 ];
 
 const Kartu = ({ item }) => {
@@ -112,42 +168,124 @@ const Kartu = ({ item }) => {
           </a>
         )}
       </div>
+      
     </article>
+
+  
   );
+  
 };
 
+
 export default function Portofolio() {
+  const [posisi, setPosisi] = useState(0);
+
+  const jumlahTampil = 3;
+  const maksimalPosisi = Math.max(0, karya.length - jumlahTampil);
+
+  const geserKanan = () => {
+    setPosisi((prev) => Math.min(prev + 1, maksimalPosisi));
+  };
+
+  const geserKiri = () => {
+    setPosisi((prev) => Math.max(prev - 1, 0));
+  };
+
   return (
-    <section id="portofolio" className="bg-[#F7FBFF] px-5 py-20 sm:px-8 md:py-24">
+    <section
+      id="portofolio"
+      className="bg-[#F7FBFF] px-5 py-20 sm:px-8 md:py-24"
+    >
       <div className="mx-auto max-w-7xl">
+
+        {/* HEADER */}
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <p className="mb-3 text-sm font-extrabold uppercase tracking-widest text-[#F7963A]">
             Portofolio
           </p>
+
           <h2 className="text-3xl font-black leading-tight text-[#024C99] sm:text-4xl">
             Contoh Hasil Media Pembelajaran
           </h2>
+
           <p className="mt-4 leading-7 text-slate-600">
             Lihat tampilan media Canva dan evaluasi Wordwall yang kami buat.
           </p>
         </div>
 
         {karya.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {karya.map((item) => (
-              <Kartu key={item.id} item={item} />
-            ))}
-          </div>
+          <>
+            {/* NAVIGASI KANAN */}
+            <div className="mb-6 flex items-center justify-end gap-3">
+
+              <span className="mr-auto text-sm font-semibold text-slate-500">
+                {posisi + 1}–{Math.min(posisi + jumlahTampil, karya.length)} dari {karya.length} karya
+              </span>
+
+             
+            </div>
+
+         {/* SLIDER CARD */}
+<div className="overflow-hidden">
+  <div
+    className="flex transition-transform duration-500 ease-in-out motion-reduce:transition-none"
+    style={{
+      transform: `translateX(-${posisi * (100 / jumlahTampil)}%)`,
+    }}
+  >
+    {karya.map((item) => (
+      <div
+        key={item.id}
+        className="w-full shrink-0 px-2 sm:w-1/2 lg:w-1/3"
+      >
+        <Kartu item={item} />
+      </div>
+    ))}
+  </div>
+</div>
+
+{/* NAVIGASI TENGAH BAWAH */}
+<div className="mt-8 flex items-center justify-center gap-4">
+
+  <button
+    type="button"
+    onClick={geserKiri}
+    disabled={posisi === 0}
+    aria-label="Geser ke kiri"
+    className="flex h-11 w-11 items-center justify-center rounded-full border border-blue-100 bg-white text-xl font-bold text-[#024C99] shadow-sm transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-30"
+  >
+    ←
+  </button>
+
+  <span className="text-sm font-bold text-slate-500">
+    {posisi + 1} / {maksimalPosisi + 1}
+  </span>
+
+  <button
+    type="button"
+    onClick={geserKanan}
+    disabled={posisi >= maksimalPosisi}
+    aria-label="Geser ke kanan"
+    className="flex h-11 w-11 items-center justify-center rounded-full bg-[#024C99] text-xl font-bold text-white shadow-lg shadow-blue-200 transition hover:bg-[#009DFC] disabled:cursor-not-allowed disabled:opacity-30"
+  >
+    →
+  </button>
+
+</div>
+          </>
         ) : (
           <div className="mx-auto max-w-2xl rounded-3xl border-2 border-dashed border-blue-200 bg-white p-8 text-center sm:p-12">
             <span className="text-5xl" aria-hidden="true">🖼️</span>
+
             <h3 className="mt-4 text-xl font-black text-[#024C99]">
               Portofolio segera hadir
             </h3>
+
             <p className="mt-3 leading-7 text-slate-600">
               Contoh hasil nyata sedang disiapkan. Ingin melihat contoh yang
               sesuai kebutuhan Anda? Tanyakan langsung lewat WhatsApp.
             </p>
+
             <a
               href={waLink("Halo SmartDeck, saya ingin melihat contoh hasil media pembelajaran.")}
               target="_blank"
@@ -159,7 +297,9 @@ export default function Portofolio() {
             </a>
           </div>
         )}
+
       </div>
     </section>
   );
 }
+
